@@ -4,7 +4,7 @@
 @endsection
 @section('content')
 <section class="row">
-    <div class="col-8">
+    <div class="{{auth()->user()->level=='karyawan'?'col-8':'col-12'}}">
         <div class="card">
             <div class="card-header">
                 <h4 class="card-title">Daftar Produk</h4>
@@ -20,7 +20,9 @@
                             <th class="text-right">{{ __('produk.qty') }}</th>
                             <th class="text-right">{{ __('produk.price') }}</th>
                             <th class="text-right">{{ __('produk.sell') }}</th>
+                            @if(auth()->user()->level=="karyawan")
                             <th class="text-center">{{ __('app.action') }}</th>
+                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -33,10 +35,12 @@
                             <td class="text-right">{{$produk->stok}}</td>
                             <td class="text-right">{{format_rp($produk->price)}}</td>
                             <td class="text-right">{{format_rp($produk->sell)}}</td>
+                            @if(auth()->user()->level=="karyawan")
                             <td class="text-center">
                                 {!! link_to_route('produk.index', trans('app.edit'), ['action' => 'edit', 'id' => $produk->id], ['id' => 'edit-produk-' . $produk->id]) !!} |
                                 {!! link_to_route('produk.index', trans('app.delete'), ['action' => 'delete', 'id' => $produk->id], ['id' => 'del-produk-' . $produk->id]) !!}
                             </td>
+                            @endif
                         </tr>
                         @endforeach
                     </tbody>
@@ -44,7 +48,9 @@
             </div>
         </div>
     </div>
+    @if(auth()->user()->level=="karyawan")
     @include('produk.produk.form')
+    @endif
 </section>
 @endsection
 @push('ext_js')

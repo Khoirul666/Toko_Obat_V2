@@ -73,7 +73,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::group(['prefix' => 'penjualan', 'as' => 'penjualan.'], function () {
             Route::get('/', 'TransaksiPenjualanController@index')->name('index');
             Route::get('{transaksi}', 'TransaksiPenjualanController@show')->name('show');
-            Route::get('unduh/{transaksi}', 'TransaksiPenjualanController@show')->name('download');
+            Route::get('unduh/{transaksi}', 'TransaksiPenjualanController@unduh')->name('download');
         });
         /*
         * Transaksi Pembelian
@@ -90,6 +90,7 @@ Route::group(['middleware' => 'auth'], function () {
             Route::get('', 'LaporanController@index')->name('index');
             Route::get('bulan', 'LaporanController@bulan')->name('bulan');
             Route::get('filter', 'LaporanController@filter')->name('filter');
+            Route::get('download', 'LaporanController@download')->name('download');
         });
     });
     /*

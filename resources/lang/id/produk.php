@@ -15,7 +15,7 @@ return [
     'back_to_index'    => 'Kembali ke daftar Produk',
     'item_price'       => 'Harga Satuan',
     'item_discount'    => 'Diskon Item',
-    'item_qty'         => 'Qty',
+    'item_qty'         => 'Jumlah',
     'item_subtotal'    => 'Subtotal',
     'price_list'       => 'Daftar Harga',
     'print_price_list' => 'Cetak Daftar Harga',
@@ -35,7 +35,7 @@ return [
 
     // Attributes
     'name'         => 'Nama Produk',
-    'stok'         => 'Qty',
+    'stok'         => 'Jumlah',
     'kategori'         => 'Kategori',
     'credit_price' => 'Harga Kredit',
 ];

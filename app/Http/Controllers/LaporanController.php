@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use PDF;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
@@ -122,5 +123,47 @@ class LaporanController extends Controller
             'total_pengeluaran' => $totalPengeluaran,
             'saldo' => $saldo,
         ]);
+    }
+
+    public function download(Request $request)
+    {
+        $pembelian = DB::table('purchase')
+            ->select(
+                'created_at as tanggal',
+                'invoice_no as invoice',
+                'sales as nama',
+                'total as pembelian',
+                DB::raw('0 as penjualan')
+            );
+
+        $penjualan = DB::table('transaksi')
+            ->select(
+                'created_at as tanggal',
+                'invoice_no as invoice',
+                'customer as nama',
+                DB::raw('0 as pembelian'),
+                'total as penjualan',
+            );
+
+        $laporan = $pembelian->unionAll($penjualan)->orderBy('tanggal', 'asc')->get();
+        $totalPembelian = $laporan->sum('pembelian');
+        $totalPenjualan = $laporan->sum('penjualan');
+
+        // dd($laporan);
+
+        $data = [
+            'bulan' => strtoupper(Carbon::createFromDate(null, $request->bulan, 1)->translatedFormat('F')),
+            'tahun' => $request->tahun,
+            'laporan' => $laporan,
+            'total_pembelian' => $totalPembelian,
+            'total_penjualan' => $totalPenjualan,
+            'saldo' => $totalPenjualan - $totalPembelian,
+        ];
+
+        $pdf = PDF::loadView('laporan.laporan.laporan', compact('data'));
+        $pdf->setPaper('a5', 'portrait');
+        return $pdf->download($request->tahun . '_' . $request->bulan . '_' . 'laporan_penjualan_pembelian' . '.pdf');
+        // dd($data);
+        // return view('laporan.laporan.laporan', compact('data'));
     }
 }

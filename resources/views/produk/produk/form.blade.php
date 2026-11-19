@@ -23,6 +23,7 @@
             <div class="form-group">
                 <label for="unit_id">{{__('produk.unit')}}</label>
                 <select name="unit_id" id="unit_id" class="form-control" required>
+                    <option value="" disabled {{ old('unit_id', optional($editableProduct)->unit_id) ? '' : 'selected' }}>--- Pilih Satuan ---</option>
                     @foreach($satuan as $satuan)
                     <option value="{{ $satuan->id }}" {{ old('unit_id', optional($editableProduct)->unit_id) == $satuan->id ? 'selected' : '' }}>
                         {{ $satuan->name }}
@@ -33,6 +34,7 @@
             <div class="form-group">
                 <label for="kategori_id">{{__('produk.kategori')}}</label>
                 <select name="kategori_id" id="kategori_id" class="form-control" required>
+                    <option value="" disabled {{ old('kategori_id', optional($editableProduct)->kategori_id) ? '' : 'selected' }}>--- Pilih Kategori ---</option>
                     @foreach($kategori as $kategori)
                     <option value="{{ $kategori->id }}" {{ old('kategori_id', optional($editableProduct)->kategori_id) == $kategori->id ? 'selected' : '' }}>
                         {{ $kategori->name }}

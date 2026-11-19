@@ -153,7 +153,7 @@
 <body>
     <div class="receipt">
 
-        <div class="title">STRUK PEMBELIAN OBAT</div>
+        <div class="title">DAFTAR PEMBELIAN OBAT</div>
 
         <div class="dashed-line"></div>
 

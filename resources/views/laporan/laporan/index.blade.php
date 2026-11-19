@@ -22,7 +22,7 @@
     <div class="col-12">
         <div class="card">
             <div class="card-header">
-                <h3 class="card-title">Data Laporan Keuangan</h3>
+                <h3 class="card-title">Laporan Penjualan dan Pembelian</h3>
             </div>
         </div>
         <div class="card">
@@ -49,8 +49,16 @@
                             </select>
                         </div>
                         <div class="col-4 form-group has-icon-left">
-                            <label for="first-name-icon">&nbsp;</label>
-                            <button type="submit" class="form-control btn btn-primary"><span class="fa-fw select-all fas"></span></button>
+                            <div class="row">
+                                <div class="col-6">
+                                    <label for="first-name-icon">&nbsp;</label>
+                                    <button id="tfilter" name="aksi" value="tfilter" type="submit" class="form-control btn btn-primary"><span class="fa-fw select-all fas"></span></button>
+                                </div>
+                                <div class="col-6">
+                                    <label for="first-name-icon">&nbsp;</label>
+                                    <button id="tdownload" name="aksi" value="tdownload" type="submit" class="form-control btn btn-primary"><span class="fa-fw select-all fas"></span></button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </form>
@@ -68,7 +76,7 @@
                                     </div>
                                 </div>
                                 <div class="col-8">
-                                    <h6 class="text-muted font-semibold">Total Pemasukan</h6>
+                                    <h6 class="text-muted font-semibold">Total Penjualan</h6>
                                     <h6 class="font-extrabold mb-0" id="tPemasukan"></h6>
                                 </div>
                             </div>
@@ -82,7 +90,7 @@
                                     </div>
                                 </div>
                                 <div class="col-8">
-                                    <h6 class="text-muted font-semibold">Total Pengeluaran</h6>
+                                    <h6 class="text-muted font-semibold">Total Pembelian</h6>
                                     <h6 class="font-extrabold mb-0" id="tPengeluaran"></h6>
                                 </div>
                             </div>
@@ -109,8 +117,8 @@
                         <thead>
                             <tr>
                                 <th>Tanggal</th>
-                                <th>Pemasukan (Rp)</th>
-                                <th>Pengeluaran (Rp)</th>
+                                <th>Penjualan (Rp)</th>
+                                <th>Pembelian (Rp)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -141,6 +149,9 @@
     $('#filterForm').submit(function(e) {
         e.preventDefault();
 
+        const tombol = e.originalEvent.submitter;
+        // console.log(tombol.value);
+
         let tahun = $('#tahun').val();
         let bulan = $('#bulan').val();
 
@@ -149,93 +160,103 @@
             return;
         }
 
-        $.ajax({
-            url: "{{ route('transaksi.laporan.filter') }}",
-            type: "GET",
-            data: {
-                tahun: tahun,
-                bulan: bulan
-            },
-            dataType: "json",
-            beforeSend: function() {
-                $('#table1 tbody').html(
-                    '<tr><td colspan="6">Memuat data...</td></tr>'
-                );
-            },
-            success: function(data) {
+        if (tombol.value === 'tdownload') {
+            const form = document.getElementById('filterForm');
+            const urlDownload = "{{route('transaksi.laporan.download')}}";
+            const param = new URLSearchParams(new FormData(form));
+            window.location.href = `${urlDownload}?${param.toString()}`;
+        }
 
-                // Hapus DataTable lama
-                dataTable.destroy();
+        if (tombol.value === 'tfilter') {
 
-                // Kosongkan isi tabel
-                let tbody = document.querySelector('#table1 tbody');
-                tbody.innerHTML = '';
-
-                if (data.length === 0) {
-
-                    tbody.innerHTML =
-                        '<tr><td colspan="6">Data tidak ditemukan</td></tr>';
-
-                } else {
-                    // console.log(data)
-                    // Tampilkan total pemasukan
-                    $('#tPemasukan').text(
-                        formatRupiah(data.total_pemasukan)
+            $.ajax({
+                url: "{{ route('transaksi.laporan.filter') }}",
+                type: "GET",
+                data: {
+                    tahun: tahun,
+                    bulan: bulan
+                },
+                dataType: "json",
+                beforeSend: function() {
+                    $('#table1 tbody').html(
+                        '<tr><td colspan="6">Memuat data...</td></tr>'
                     );
+                },
+                success: function(data) {
 
-                    // Tampilkan total pengeluaran
-                    $('#tPengeluaran').text(
-                        formatRupiah(data.total_pengeluaran)
-                    );
+                    // Hapus DataTable lama
+                    dataTable.destroy();
 
-                    $('#saldo').text(
-                        formatRupiah(data.saldo)
-                    )
+                    // Kosongkan isi tabel
+                    let tbody = document.querySelector('#table1 tbody');
+                    tbody.innerHTML = '';
 
-                    data.laporan.forEach(function(item) {
-                        // console.log(item)
-                        let tr = document.createElement('tr');
+                    if (data.length === 0) {
 
-                        let tanggal = new Date(item.tanggal + 'T00:00:00');
+                        tbody.innerHTML =
+                            '<tr><td colspan="6">Data tidak ditemukan</td></tr>';
 
-                        let tanggalFormat = tanggal.toLocaleDateString('id-ID', {
-                            day: '2-digit',
-                            month: '2-digit',
-                            year: 'numeric'
+                    } else {
+                        // console.log(data)
+                        // Tampilkan total pemasukan
+                        $('#tPemasukan').text(
+                            formatRupiah(data.total_pemasukan)
+                        );
+
+                        // Tampilkan total pengeluaran
+                        $('#tPengeluaran').text(
+                            formatRupiah(data.total_pengeluaran)
+                        );
+
+                        $('#saldo').text(
+                            formatRupiah(data.saldo)
+                        )
+
+                        data.laporan.forEach(function(item) {
+                            // console.log(item)
+                            let tr = document.createElement('tr');
+
+                            let tanggal = new Date(item.tanggal + 'T00:00:00');
+
+                            let tanggalFormat = tanggal.toLocaleDateString('id-ID', {
+                                day: '2-digit',
+                                month: '2-digit',
+                                year: 'numeric'
+                            });
+
+                            let values = [
+                                tanggalFormat,
+                                formatRupiah(item.pemasukan),
+                                formatRupiah(item.pengeluaran),
+                            ];
+
+                            values.forEach(function(value) {
+                                let td = document.createElement('td');
+                                td.textContent = value ?? '';
+                                tr.appendChild(td);
+                            });
+
+                            tbody.appendChild(tr);
                         });
+                    }
 
-                        let values = [
-                            tanggalFormat,
-                            formatRupiah(item.pemasukan),
-                            formatRupiah(item.pengeluaran),
-                        ];
+                    // Inisialisasi kembali DataTable
+                    dataTable = new simpleDatatables.DataTable(table1);
+                },
+                error: function(xhr) {
 
-                        values.forEach(function(value) {
-                            let td = document.createElement('td');
-                            td.textContent = value ?? '';
-                            tr.appendChild(td);
-                        });
+                    console.log(xhr.responseText);
 
-                        tbody.appendChild(tr);
-                    });
+                    alert('Terjadi kesalahan saat mengambil data laporan.');
+
+                    dataTable.destroy();
+
+                    document.querySelector('#table1 tbody').innerHTML = '';
+
+                    dataTable = new simpleDatatables.DataTable(table1);
                 }
-
-                // Inisialisasi kembali DataTable
-                dataTable = new simpleDatatables.DataTable(table1);
-            },
-            error: function(xhr) {
-
-                console.log(xhr.responseText);
-
-                alert('Terjadi kesalahan saat mengambil data laporan.');
-
-                dataTable.destroy();
-
-                document.querySelector('#table1 tbody').innerHTML = '';
-
-                dataTable = new simpleDatatables.DataTable(table1);
-            }
-        })
+            })
+        }
     });
 
     $(document).ready(function() {

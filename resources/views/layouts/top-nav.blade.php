@@ -21,6 +21,7 @@
                         </div>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+                        @if(auth()->user()->level=="pemilik")
                         <li>
                             <a class="dropdown-item" href="{{ route('setting.index') }}">
                                 <i class="icon-mid bi bi-gear me-2"></i>
@@ -28,6 +29,7 @@
                             </a>
                         </li>
                         <hr class="dropdown-divider">
+                        @endif
                         <li>
                             <a class="dropdown-item" href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                 <i class="icon-mid bi bi-box-arrow-left me-2"></i>

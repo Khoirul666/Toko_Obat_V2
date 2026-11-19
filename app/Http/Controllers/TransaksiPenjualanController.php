@@ -54,7 +54,7 @@ class TransaksiPenjualanController extends Controller
 
     public function unduh(Transaksi $transaksi)
     {
-        $pdf = PDF::loadView('laporan.penjualan.laporan', compact('tra$transaksi'));
+        $pdf = PDF::loadView('laporan.penjualan.laporan', compact('transaksi'));
 
         $pdf->setPaper('a5', 'portrait');
 
