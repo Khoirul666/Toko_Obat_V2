@@ -1,67 +1,68 @@
-@extends('layouts.guest')
+<!DOCTYPE html>
+<html lang="id">
 
-@section('title', __('auth.login'))
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{{asset('login_form')}}/style.css">
+</head>
 
-@section('content')
-<div class="login-page">
-    <div class="row">
-        <div class="login-form">
-            <div class="text-center lead">
-                <img src="{{asset('guest/imgs/logo.png')}}" alt="{{ env('STORE_NAME') }}" style="width: 100px;">
-            </div>
-            <p class="text-center lead">
-                {!! __('auth.login_welcome', ['app_name' => env('STORE_NAME')]) !!}
-            </p>
-            <p class="text-center">{{ __('auth.login_notes') }}</p>
-            <div class="panel panel-default">
-                <div class="panel-heading">
-                    <h3 class="panel-title text-center">{{ __('auth.login') }}</h3>
-                </div>
-                <div class="panel-body">
-                    <form class="form-horizontal" role="form" method="POST" action="{{ route('login') }}">
-                        {{ csrf_field() }}
+<body>
 
-                        <div class="form-group{{ $errors->has('username') ? ' has-error' : '' }}">
-                            <label for="username" class="col-md-4 control-label">{{ __('auth.username') }}</label>
+    <div class="login-container">
 
-                            <div class="col-md-8">
-                                <input id="username" type="text" class="form-control" name="username" value="{{ old('username') }}" required autofocus>
-                                @if ($errors->has('username'))
-                                <span class="help-block">
-                                    <strong>{{ $errors->first('username') }}</strong>
-                                </span>
-                                @endif
-                            </div>
-                        </div>
+        <!-- Bagian ilustrasi -->
+        <div class="login-image">
+            <img src="Two_factor_authentication.jpeg"
+                alt="Two Factor Authentication">
+        </div>
 
-                        <div class="form-group{{ $errors->has('password') ? ' has-error' : '' }}">
-                            <label for="password" class="col-md-4 control-label">{{ __('auth.password') }}</label>
+        <!-- Bagian form login -->
+        <div class="login-content">
 
-                            <div class="col-md-8">
-                                <input id="password" type="password" class="form-control" name="password" required>
+            <div class="login-form">
 
-                                @if ($errors->has('password'))
-                                <span class="help-block">
-                                    <strong>{{ $errors->first('password') }}</strong>
-                                </span>
-                                @endif
-                            </div>
-                        </div>
+                <h2>ALDAN JAYA</h2>
 
-                        <div class="form-group">
-                            <div class="col-md-8 col-md-offset-4">
-                                <button type="submit" class="btn btn-success btn-block">
-                                    {{ __('auth.login') }}
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
+                <form method="POST" action="{{ route('login') }}">
+                    {{ csrf_field() }}
+                    <div class="input-group">
+                        <span>👤</span>
+                        <input type="text"
+                            name="username"
+                            placeholder="Username"
+                            required>
+                    </div>
+                    @if ($errors->has('username'))
+                    <div>
+                        {{ $errors->first('username') }}
+                    </div>
+                    @endif
+                    <br>
+                    <div class="input-group">
+                        <span>🔒</span>
+                        <input type="password"
+                            name="password"
+                            placeholder="Password"
+                            required>
+                    </div>
+                    @if ($errors->has('password'))
+                    <div>
+                        {{ $errors->first('password') }}
+                    </div>
+                    @endif
+                    <br>
+
+                    <button type="submit">LOGIN</button>
+
+                </form>
+
             </div>
         </div>
+
     </div>
-</div>
-@endsection
-@section('ext_css')
-{{ Html::style('guest/css/login.css') }}
-@endsection
+
+</body>
+
+</html>
