@@ -1,10 +1,10 @@
 <table class="table table-hover mb-0" id="table-list-item-pembelian">
     <thead>
         <tr>
-            <th>#</th>
+            <th>No</th>
             <th>Nama Item</th>
             <th>Harga Satuan</th>
-            <th class="text-right">Diskon per Item</th>
+            <th class="text-right">Diskon</th>
             <th class="text-center">Qty</th>
             <th class="text-right">Subtotal</th>
             <th class="text-center">Action</th>

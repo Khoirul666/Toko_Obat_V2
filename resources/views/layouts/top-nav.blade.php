@@ -21,7 +21,7 @@
                         </div>
                     </a>
                     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
-                        @if(auth()->user()->level=="pemilik")
+                        @if(auth()->user()->level=="karyawan")
                         <li>
                             <a class="dropdown-item" href="{{ route('setting.index') }}">
                                 <i class="icon-mid bi bi-gear me-2"></i>

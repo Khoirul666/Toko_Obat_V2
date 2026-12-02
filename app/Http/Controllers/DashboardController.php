@@ -12,7 +12,7 @@ class DashboardController extends Controller
     public function index()
     {
         $minimumStok = Setting::where('key', 'minimum_stok')->value('value');
-        $produk = Produk::where('stok', '<=', $minimumStok);
+        $produk = Produk::where('stok', '<=', $minimumStok)->orderBy('name','asc');
         $kategori = Kategori::count();
         $stok = Produk::sum('stok');
         $data = [

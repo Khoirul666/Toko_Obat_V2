@@ -13,7 +13,7 @@
                 <table class="table table-striped" id="table1">
                     <thead>
                         <tr>
-                            <th>#</th>
+                            <th>No</th>
                             <th>Nama Satuan</th>
                             <th>Pilihan</th>
                         </tr>
@@ -44,6 +44,13 @@
 <script>
     // Simple Datatable
     let table1 = document.querySelector('#table1');
-    let dataTable = new simpleDatatables.DataTable(table1);
+    let dataTable = new simpleDatatables.DataTable(table1,{
+        labels: {
+        placeholder: "Cari...",
+        noRows: "Data tidak ditemukan",
+        noResults: "Data tidak ditemukan",
+        info: "Menampilkan {start} sampai {end} dari {rows} data"
+    }
+    });
 </script>
 @endsection

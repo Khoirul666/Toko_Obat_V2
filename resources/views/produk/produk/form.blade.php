@@ -10,7 +10,7 @@
         <div class="card-body">
             <div class="form-group">
                 <label for="name">{{__('produk.name')}}</label>
-                <input type="text" name="name" id="name" class="form-control" value="{{old('name')}}" required>
+                <input type="text" name="name" id="name" class="form-control" value="{{old('name')}}" required maxlength="40">
             </div>
             <div class="form-group">
                 <label for="price">{{__('produk.price')}}</label>
@@ -52,7 +52,7 @@
             {!! Form::model($editableProduct, ['route' => ['produk.update', $editableProduct->id],'method' => 'patch']) !!}
             <div class="form-group">
                 <label for="name">{{__('produk.name')}}</label>
-                <input type="text" name="name" id="name" class="form-control" value="{{old('name',$editableProduct->name)}}" required>
+                <input type="text" name="name" id="name" class="form-control" value="{{old('name',$editableProduct->name)}}" required maxlength="40">
             </div>
             <div class="form-group">
                 <label for="price">{{__('produk.price')}}</label>
@@ -110,8 +110,20 @@
                                 <td>{{ $editableProduct->unit->name }}</td>
                             </tr>
                             <tr>
+                                <th>{{ __('produk.kategori') }}</th>
+                                <td>{{ $editableProduct->kategori->name }}</td>
+                            </tr>
+                            <tr>
+                                <th>{{ __('produk.qty') }}</th>
+                                <td>{{ $editableProduct->stok }}</td>
+                            </tr>
+                            <tr>
                                 <th>{{ __('produk.price') }}</th>
                                 <td>{{ format_rp($editableProduct->price) }}</td>
+                            </tr>
+                            <tr>
+                                <th>{{ __('produk.sell') }}</th>
+                                <td>{{ format_rp($editableProduct->sell) }}</td>
                             </tr>
                         </tbody>
                     </table>

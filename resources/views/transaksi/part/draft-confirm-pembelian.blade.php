@@ -8,10 +8,10 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th>#</th>
+                        <th>No</th>
                         <th>Nama Item</th>
                         <th class="text-right">Harga Satuan</th>
-                        <th class="text-right">Diskon per Item</th>
+                        <th class="text-right">Diskon</th>
                         <th class="text-center">Qty</th>
                         <th class="text-right">Subtotal</th>
                     </tr>

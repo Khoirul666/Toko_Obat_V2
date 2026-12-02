@@ -28,7 +28,7 @@ class ProdukController extends Controller
     {
         // dd($request);
         $newProduct = $request->validate([
-            'name'         => 'required|max:20',
+            'name'         => 'required|max:40',
             'price'        => 'required|numeric',
             'sell'         => 'required|numeric',
             'unit_id'      => 'required|numeric|exists:satuan,id',
@@ -47,7 +47,7 @@ class ProdukController extends Controller
     {
         // dd($request);
         $productData = $request->validate([
-            'name'         => 'required|max:20',
+            'name'         => 'required|max:40',
             'price'        => 'required|numeric',
             'sell'         => 'required|numeric',
             'stok'         => 'required|integer|min:0',

@@ -182,7 +182,7 @@
                 <td class="label">Nama Penjual</td>
                 <td class="separator">:</td>
                 <td colspan="2" class="value">
-                    {{ data_get($transaksi->sales, 'name', '-') }}
+                    {{ data_get($transaksi->customer, 'name', '-') }}
                 </td>
             </tr>
 
@@ -190,7 +190,7 @@
                 <td class="label">Hp/Telp.</td>
                 <td class="separator">:</td>
                 <td colspan="2" class="value">
-                    {{ data_get($transaksi->sales, 'phone', '-') }}
+                    {{ data_get($transaksi->customer, 'phone', '-') }}
                 </td>
             </tr>
         </table>

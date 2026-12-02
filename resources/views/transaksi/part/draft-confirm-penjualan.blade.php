@@ -8,10 +8,10 @@
             <table class="table">
                 <thead>
                     <tr>
-                        <th>#</th>
+                        <th>No</th>
                         <th>Nama Item</th>
                         <th class="text-right">Harga Satuan</th>
-                        <th class="text-right">Diskon per Item</th>
+                        <th class="text-right">Diskon</th>
                         <th class="text-center">Qty</th>
                         <th class="text-right">Subtotal</th>
                     </tr>
@@ -21,7 +21,7 @@
                     <tr>
                         <td>{{ $key + 1 }}</td>
                         <td>{{ $item->name }}</td>
-                        <td class="text-right">{{ format_rp($item->price) }}</td>
+                        <td class="text-right">{{ format_rp($item->sell) }}</td>
                         <td class="text-right">{{ format_rp($item->item_discount) }}</td>
                         <td class="text-center">{{ $item->qty }}</td>
                         <td class="text-right">{{ format_rp($item->subtotal) }}</td>

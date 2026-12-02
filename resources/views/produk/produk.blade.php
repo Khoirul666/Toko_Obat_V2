@@ -13,7 +13,7 @@
                 <table class="table table-striped" id="table1">
                     <thead>
                         <tr>
-                            <th class="text-center">{{ __('app.table_no') }}</th>
+                            <th class="text-center">No</th>
                             <th>{{ __('produk.name') }}</th>
                             <th>{{ __('produk.unit') }}</th>
                             <th>{{ __('produk.kategori') }}</th>
@@ -60,6 +60,13 @@
 <script>
     // Simple Datatable
     let table1 = document.querySelector('#table1');
-    let dataTable = new simpleDatatables.DataTable(table1);
+    let dataTable = new simpleDatatables.DataTable(table1,{
+        labels: {
+        placeholder: "Cari...",
+        noRows: "Data tidak ditemukan",
+        noResults: "Data tidak ditemukan",
+        info: "Menampilkan {start} sampai {end} dari {rows} data"
+    }
+    });
 </script>
 @endsection
